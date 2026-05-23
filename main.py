@@ -5,8 +5,6 @@ import csv
 from concurrent.futures import ThreadPoolExecutor
 from numba import njit
 
-
-# Декоратор компілює код і знімає блокування GIL
 @njit(nogil=True)
 def CountPI(job):
     nins_local = 0
@@ -17,10 +15,9 @@ def CountPI(job):
             nins_local += 1
     return nins_local
 
-
 if __name__ == '__main__':
-    N_values = [1_000_000, 10_000_000, 100_000_000, 1_000_000_000, 10_000_000_000, 100_000_000_000]
-    M_values = [1, 2, 4, 8, 16, 32, 64, 128]
+    N_values = [1_000_000, 10_000_000, 100_000_000, 1_000_000_000, 10_000_000_000, 100_000_000_000] # кс-ть точок
+    M_values = [1, 2, 4, 8, 16, 32, 64, 128] # кс-ть потоків
     results_matrix = {n: {} for n in N_values}
     os.makedirs('results', exist_ok=True)
 
